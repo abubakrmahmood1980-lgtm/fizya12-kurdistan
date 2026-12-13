@@ -1,0 +1,99 @@
+name: Build Universal iOS & iPadOS IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Build Unsigned Universal IPA (iPhone + iPad)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies & build 100% offline bundle
+        working-directory: web
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync built web bundle into iOS app resources
+        run: |
+          rm -rf ios/Fizya12App/Resources/www
+          mkdir -p ios/Fizya12App/Resources/www
+          cp -R web/dist/. ios/Fizya12App/Resources/www/
+          test -f ios/Fizya12App/Resources/www/index.html
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build Universal iPhone + iPad Release .app
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project Fizya12.xcodeproj \
+            -scheme Fizya12 \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CONFIGURATION_BUILD_DIR="$PWD/build-ios" \
+            build
+
+      - name: Package Fizya12-Kurdistan-iOS-iPadOS.ipa
+        run: |
+          rm -rf build-ipa
+          mkdir -p build-ipa/Payload
+          cp -R ios/build-ios/Fizya12.app build-ipa/Payload/
+          test -f build-ipa/Payload/Fizya12.app/www/index.html
+          (cd build-ipa && zip -qr ../Fizya12-Kurdistan-iOS-iPadOS.ipa Payload)
+          ls -lh Fizya12-Kurdistan-iOS-iPadOS.ipa
+
+      - name: Upload IPA build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fizya12-Kurdistan-iOS-iPadOS-IPA
+          path: Fizya12-Kurdistan-iOS-iPadOS.ipa
+          retention-days: 90
+
+      - name: Create or update GitHub Release (v3.0.0-ios)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v3.0.0-ios"
+          TITLE="Fizya 12 Kurdistan v3.0.0 — iOS/iPadOS IPA, Android APK & A4 Color Book"
+          NOTES="100% Offline Grade 12 Scientific Physics (Chapters 1-7 Only) — Universal iPhone & iPad IPA (AltStore / Sideloadly / Xcode), Signed Offline Android APK, and Print-Ready 214-Page Colorful A4 PDF Book."
+
+          ASSETS=("Fizya12-Kurdistan-iOS-iPadOS.ipa")
+          if [ -f "releases/Fizya12-Kurdistan-Offline.apk" ]; then
+            ASSETS+=("releases/Fizya12-Kurdistan-Offline.apk")
+          fi
+          if [ -f "releases/Fizya12-Kurdistan-2026-2027-A4-Book.pdf" ]; then
+            ASSETS+=("releases/Fizya12-Kurdistan-2026-2027-A4-Book.pdf")
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --title "$TITLE" --notes "$NOTES"
+          fi

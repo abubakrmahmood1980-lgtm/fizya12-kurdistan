@@ -1,0 +1,27 @@
+{
+  "name": "فیزیای پۆلی ١٢ی زانستی — ئۆفلاین",
+  "short_name": "فیزیای ١٢",
+  "description": "پلاتفۆڕمی خۆفێرکردنی تەواوی فیزیای پۆلی ١٢ی زانستی (بەشەکانی ١ تا ٧) — ١٠٠٪ ئۆفلاین",
+  "dir": "rtl",
+  "lang": "ckb",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c17",
+  "theme_color": "#080c17",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

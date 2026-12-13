@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'krd.edu.fizya12'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "krd.edu.fizya12"
+        minSdk 24
+        targetSdk 35
+        versionCode 30
+        versionName "3.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    // Pure Android Framework APIs — 100% offline, zero external dependencies
+}

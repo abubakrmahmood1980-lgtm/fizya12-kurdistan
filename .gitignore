@@ -1,0 +1,27 @@
+# Dependencies & Build Outputs
+node_modules/
+web/dist/
+web/dist-book/
+web/release/
+
+# iOS Xcode Generated / Build Artifacts
+ios/Fizya12.xcodeproj/
+ios/build-ios/
+ios/Fizya12App/Resources/www/
+*.ipa
+*.xcarchive
+*.DS_Store
+
+# Android Build & Local Secrets
+android/build/
+android/release/
+android/keystore/
+android/local.properties
+android/app/src/main/assets/www/
+*.jks
+*.keystore
+
+# Logs & OS Artifacts
+*.log
+Thumbs.db
+Desktop.ini

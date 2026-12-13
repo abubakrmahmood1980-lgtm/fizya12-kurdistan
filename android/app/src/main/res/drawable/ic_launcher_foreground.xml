@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Horizontal Orbit (Sky Sapphire) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="0">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#38bdf8"
+            android:strokeWidth="3.2"
+            android:pathData="M26,54 A28,11 0 1,0 82,54 A28,11 0 1,0 26,54 Z" />
+    </group>
+
+    <!-- +60 deg Orbit (Indigo) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="60">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#818cf8"
+            android:strokeWidth="3.2"
+            android:pathData="M26,54 A28,11 0 1,0 82,54 A28,11 0 1,0 26,54 Z" />
+    </group>
+
+    <!-- -60 deg Orbit (Emerald-Cyan) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-60">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#34d399"
+            android:strokeWidth="3.2"
+            android:pathData="M26,54 A28,11 0 1,0 82,54 A28,11 0 1,0 26,54 Z" />
+    </group>
+
+    <!-- Glowing Gold Nucleus Halo -->
+    <path
+        android:fillColor="#38fbbf24"
+        android:pathData="M54,43 A11,11 0 1,1 53.99,43 Z" />
+
+    <!-- Core Nucleus -->
+    <path
+        android:fillColor="#fbbf24"
+        android:pathData="M54,47.2 A6.8,6.8 0 1,1 53.99,47.2 Z" />
+
+    <!-- Nucleus Specular Highlight -->
+    <path
+        android:fillColor="#fef3c7"
+        android:pathData="M52,49.5 A2.2,2.2 0 1,1 51.99,49.5 Z" />
+
+    <!-- Orbiting Electrons -->
+    <path
+        android:fillColor="#e0f2fe"
+        android:pathData="M80.5,51.2 A3.2,3.2 0 1,1 80.49,51.2 Z" />
+    <path
+        android:fillColor="#c7d2fe"
+        android:pathData="M40.5,27.5 A3.2,3.2 0 1,1 40.49,27.5 Z" />
+    <path
+        android:fillColor="#a7f3d0"
+        android:pathData="M40.5,74.5 A3.2,3.2 0 1,1 40.49,74.5 Z" />
+</vector>
