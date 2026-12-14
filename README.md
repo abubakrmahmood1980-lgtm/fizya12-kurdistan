@@ -28,7 +28,12 @@
 #### ٣. ئەندرۆید (Android 7.0 – 16) — ئەپی واژۆکراوی ئۆفلاین `.apk`
 - فایلی **`releases/Fizya12-Kurdistan-Offline.apk`** (قەبارە `~1.8 MB`، بێ هیچ مۆڵەتێکی ئینتەرنێت — **ZERO permissions!**) دابەزێنە و ڕاستەوخۆ دایبمەزرێنە.
 
-#### ٤. کتێبی چاپکراوی ڕەنگاوڕەنگ A4 (٢١٤ لاپەڕە PDF)
+#### ٤. تەلەفزیۆنی زیرەک (Android TV / Google TV / Samsung / LG Smart TV)
+- **بۆ Android TV / Google TV / Mi Box / Fire TV:** فایلی **`releases/Fizya12-Kurdistan-SmartTV.apk`** دابەزێنە و بە فلاش میمۆری (USB) یان بەرنامەی **Send Files to TV** دایبمەزرێنە — پشتیوانی تەواوی کۆنترۆڵی تەلەفزیۆن (**D-Pad** `▲▼◄►`، `OK`، `BACK`، و دوگمەکانی `1–4` بۆ وەڵامی خێرا و `0` بۆ گۆڕینی تێم) و بانەری تایبەتی شاشەی سەرەکی دەکات، بەبێ هیچ پێویستییەک بە ئینتەرنێت!
+- **بۆ تەلەفزیۆنەکانی Samsung (Tizen) و LG (webOS):** ڕاستەوخۆ لە بڕاوزەری تەلەفزیۆنەکەوە ئەم لینکە بکەرەوە:
+  - **[دۆخی تەلەفزیۆنی زیرەک (10-Foot TV Mode)](https://abubakrmahmood1980-lgtm.github.io/fizya12-kurdistan/?tv=1)**
+
+#### ٥. کتێبی چاپکراوی ڕەنگاوڕەنگ A4 (٢١٤ لاپەڕە PDF)
 - فایلی **`releases/Fizya12-Kurdistan-2026-2027-A4-Book.pdf`** هەموو ٢٢ کەرت، ٢٨ وێنەی HD، ٧ ئینفۆگرافیک، ٣٠٢ پرسیار و ١٦٠ فلاش کارت بە کوالیتی چاپی ڕەنگاوڕەنگی A4 تێدایە.
 
 </div>
@@ -49,6 +54,7 @@
   - `build-ios-ipa.yml` — Automatically compiles `Fizya12-Kurdistan-iOS-iPadOS.ipa` on `macos-latest` via XcodeGen + `xcodebuild` and publishes it to GitHub Releases.
 
 ### Live Links
+- **Smart TV Instant 10-Foot Mode (Samsung / LG / Web TV):** https://abubakrmahmood1980-lgtm.github.io/fizya12-kurdistan/?tv=1
 - **iPhone & iPad Instant Offline App (Safari PWA):** https://abubakrmahmood1980-lgtm.github.io/fizya12-kurdistan/
-- **Downloads & Auto-Built iOS/iPadOS `.ipa` Release:** https://github.com/abubakrmahmood1980-lgtm/fizya12-kurdistan/releases
+- **Downloads (Smart TV APK, iOS/iPadOS IPA, Android APK & A4 Book):** https://github.com/abubakrmahmood1980-lgtm/fizya12-kurdistan/releases
 - **GitHub Actions CI Status:** https://github.com/abubakrmahmood1980-lgtm/fizya12-kurdistan/actions

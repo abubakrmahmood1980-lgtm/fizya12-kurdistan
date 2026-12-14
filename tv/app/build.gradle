@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'krd.edu.fizya12.tv'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "krd.edu.fizya12.tv"
+        minSdk 24
+        targetSdk 35
+        versionCode 31
+        versionName "3.1.0-tv"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+}

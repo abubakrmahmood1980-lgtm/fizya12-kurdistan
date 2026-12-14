@@ -60,6 +60,12 @@ export interface FizyaIOSBridge {
   haptic?: (style: HapticStyle) => void;
 }
 
+export interface FizyaTVBridge {
+  isTV?: () => boolean;
+  setTheme?: (theme: string) => void;
+  exitApp?: () => void;
+}
+
 declare global {
   interface Window {
     fizyaDesktop?: {
@@ -72,7 +78,9 @@ declare global {
     };
     fizyaAndroid?: FizyaAndroidBridge;
     fizyaIOS?: FizyaIOSBridge;
+    fizyaTV?: FizyaTVBridge;
     __fizyaHandleBack?: () => boolean;
+    __fizyaTvKey?: (keyName: string) => boolean;
     __fizyaOnAndroidBackupImported?: (jsonStr: string) => void;
     __fizyaOnIOSBackupImported?: (jsonStr: string) => void;
   }

@@ -30,6 +30,7 @@ import {
   Check,
   X,
   HelpCircle,
+  Tv,
 } from 'lucide-react';
 import { CHAPTERS } from './data/chapters';
 import { DIAGRAMS_META } from './data/diagramsMeta';
@@ -63,6 +64,11 @@ import {
   updateStreak,
 } from './utils/storage';
 import { playClick, setAmbientSound } from './utils/soundEngine';
+import {
+  detectSmartTvEnvironment,
+  initTvSpatialNavigation,
+  saveTvModePreference,
+} from './utils/tvNavigation';
 import { AmbientMode, ChapterId, ExamHistoryItem, ThemeId, UserProgress } from './types';
 
 // Install native iOS/Android -> fizyaDesktop adapter immediately on mobile WebView containers
@@ -166,6 +172,7 @@ function syncThemeToHost(theme: ThemeId, fontScale: number): void {
   document.documentElement.style.setProperty('--font-scale', String(fontScale));
   window.fizyaAndroid?.setTheme?.(theme);
   window.fizyaIOS?.setTheme?.(theme);
+  window.fizyaTV?.setTheme?.(theme);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
     metaTheme.setAttribute('content', THEME_META_COLORS[theme] || '#080c17');
@@ -192,6 +199,8 @@ export const App: React.FC = () => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [androidToast, setAndroidToast] = useState('');
+  const [tvMode, setTvMode] = useState<boolean>(() => detectSmartTvEnvironment());
+  const soundEnabledRef = useRef<boolean>(true);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const mobileSearchInputRef = useRef<HTMLInputElement | null>(null);
@@ -229,7 +238,36 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     syncThemeToHost(progress.theme, progress.fontScale);
-  }, [progress.theme, progress.fontScale]);
+    soundEnabledRef.current = progress.soundEnabled;
+  }, [progress.theme, progress.fontScale, progress.soundEnabled]);
+
+  // Sync Smart TV 10-foot Leanback mode & mount D-Pad spatial navigation engine
+  useEffect(() => {
+    document.documentElement.setAttribute('data-tv-mode', tvMode ? 'true' : 'false');
+    if (!tvMode) return;
+
+    const cleanup = initTvSpatialNavigation({
+      onBack: () => (window.__fizyaHandleBack ? window.__fizyaHandleBack() : false),
+      onCycleTheme: () => {
+        const order: ThemeId[] = [
+          'glass-dark',
+          'academic-paper',
+          'blueprint-chalk',
+          'gamified-vivid',
+        ];
+        commitProgress((p) => {
+          const nextIdx = (order.indexOf(p.theme) + 1) % order.length;
+          const nextTheme = order[nextIdx];
+          setAndroidToast(`ڕووکار گۆڕدرا بۆ: ${THEME_OPTIONS[nextIdx].label}`);
+          window.setTimeout(() => setAndroidToast(''), 2200);
+          return { ...p, theme: nextTheme };
+        });
+      },
+      onToggleTools: () => setToolsOpen((o) => !o),
+      getSoundEnabled: () => soundEnabledRef.current,
+    });
+    return cleanup;
+  }, [tvMode]);
 
   useEffect(() => {
     setAmbientSound(progress.ambientMode, progress.ambientVolume);
@@ -1105,6 +1143,25 @@ export const App: React.FC = () => {
                       {progress.soundEnabled ? 'چالاک ✓' : 'بێدەنگ'}
                     </button>
                   </div>
+
+                  {/* Smart TV / Smartboard 10-Foot Leanback Mode Toggle */}
+                  <div className="sound-toggle-row">
+                    <span style={{ fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <Tv size={14} color="var(--accent)" /> دۆخی تەلەفزیۆن (TV)
+                    </span>
+                    <button
+                      className={`btn ${tvMode ? 'btn-primary' : 'btn-ghost'}`}
+                      style={{ padding: '4px 11px', fontSize: 12 }}
+                      onClick={() => {
+                        const nextVal = !tvMode;
+                        playClick(progress.soundEnabled);
+                        setTvMode(nextVal);
+                        saveTvModePreference(nextVal);
+                      }}
+                    >
+                      {tvMode ? 'چالاک ✓' : 'کوژاوە'}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -1529,6 +1586,23 @@ export const App: React.FC = () => {
           <span>هەموو</span>
         </button>
       </nav>
+
+      {/* Smart TV 10-Foot Remote Control Shortcut Legend Bar */}
+      {tvMode && (
+        <div className="tv-remote-hud no-print" role="status" aria-label="ڕێبەری کۆنترۆڵی تەلەفزیۆن">
+          <div className="tv-hud-brand">
+            <Tv size={15} color="var(--accent)" />
+            <span>دۆخی تەلەفزیۆنی زیرەک (١٠-فوت)</span>
+          </div>
+          <div className="tv-hud-keys">
+            <span className="tv-hud-item"><kbd dir="ltr">▲▼◄►</kbd> جووڵە</span>
+            <span className="tv-hud-item"><kbd dir="ltr">OK</kbd> هەڵبژاردن</span>
+            <span className="tv-hud-item"><kbd dir="ltr">BACK</kbd> گەڕانەوە</span>
+            <span className="tv-hud-item"><kbd dir="ltr">1–4</kbd> وەڵامی خێرا</span>
+            <span className="tv-hud-item"><kbd dir="ltr">0</kbd> گۆڕینی ڕووکار</span>
+          </div>
+        </div>
+      )}
 
       {/* Slide-over Study Tools Drawer (Opened from docked header button or Ctrl+T) */}
       <StudyToolsDrawer open={toolsOpen} onClose={() => setToolsOpen(false)} />
